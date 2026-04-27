@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="FleetVault AI — Never miss a licence disc, COF, or fine again. AI-powered fleet compliance for South African businesses.">
+    <meta name="keywords" content="fleet management, licence disc renewal, COF tracking, AARTO fines, vehicle compliance, South Africa">
+    
+    <title>FleetVault AI | Fleet Compliance Management for SA Businesses</title>
+    
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #1e293b;
+            --accent: #f59e0b;
+            --danger: #dc2626;
+            --success: #059669;
+            --text: #1e293b;
+            --text-light: #475569;
+            --text-muted: #64748b;
+            --bg: #ffffff;
+            --bg-light: #f8fafc;
+            --bg-offset: #f1f5f9;
+            --border: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 25px rgba(0,0,0,0.1);
+            --radius: 1rem;
+            --radius-sm: 0.5rem;
+            --radius-full: 2rem;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+            background: var(--primary); color: white; padding: 0.5rem 1rem;
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm); z-index: 10000;
+            transition: top 0.3s; text-decoration: none;
+        }
+        .skip-link:focus { top: 0; }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border); padding: 1rem 2rem;
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1280px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent; text-decoration: none;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-light); font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .mobile-menu-toggle {
+            display: none; background: none; border: none;
+            font-size: 1.5rem; cursor: pointer; color: var(--text);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary); color: white; border: none;
+            padding: 0.75rem 2rem; border-radius: var(--radius-full);
+            font-weight: 600; font-size: 1rem; cursor: pointer;
+            transition: all 0.2s; text-decoration: none; display: inline-block;
+        }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(26,86,219,0.3); }
+        .btn-outline {
+            border: 2px solid var(--primary); background: transparent;
+            padding: 0.5rem 1.5rem; border-radius: var(--radius-full);
+            font-weight: 600; color: var(--primary); cursor: pointer;
+            transition: all 0.2s; text-decoration: none; display: inline-block;
+        }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-sm { padding: 0.4rem 1rem; font-size: 0.85rem; }
+        .btn-danger { background: var(--danger); color: white; border: none; padding: 0.5rem 1.5rem; border-radius: var(--radius-full); cursor: pointer; }
+
+        /* Container */
+        .container { max-width: 1280px; margin: 0 auto; padding: 4rem 2rem; }
+
+        .section-title {
+            font-size: 2rem; font-weight: 700; text-align: center;
+            margin-bottom: 1rem; color: var(--secondary);
+        }
+        .section-subtitle {
+            text-align: center; color: var(--text-muted); margin-bottom: 3rem;
+            max-width: 600px; margin-left: auto; margin-right: auto;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #eff6ff 0%, #f1f5f9 100%);
+            padding: 5rem 2rem; text-align: center;
+        }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero h1 {
+            font-size: 3rem; font-weight: 800; margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent; line-height: 1.2;
+        }
+        .hero p { font-size: 1.25rem; color: var(--text-light); margin-bottom: 2rem; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .trust-badge {
+            margin-top: 2rem; display: flex; justify-content: center;
+            gap: 2rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-muted);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg); border-radius: var(--radius);
+            padding: 2rem; box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border); transition: all 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-bottom: 2rem;
+        }
+
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .feature-card h3 { margin-bottom: 0.75rem; color: var(--secondary); }
+
+        /* Pricing Grid */
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem; margin-bottom: 2rem;
+        }
+
+        .pricing-card { position: relative; text-align: center; }
+        .pricing-card.popular { border: 2px solid var(--primary); transform: scale(1.02); }
+
+        .popular-badge {
+            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: var(--primary); color: white; padding: 0.25rem 1rem;
+            border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600;
+        }
+
+        .plan-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .price { font-size: 2.5rem; font-weight: 800; color: var(--secondary); margin: 1rem 0; }
+        .price span { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); }
+        .per-vehicle { font-size: 0.8rem; color: var(--text-muted); }
+
+        .features-list { list-style: none; margin: 1.5rem 0; text-align: left; }
+        .features-list li {
+            margin-bottom: 0.75rem; display: flex; align-items: flex-start; gap: 0.5rem;
+        }
+        .features-list li::before { content: "✓"; color: var(--success); font-weight: bold; flex-shrink: 0; }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: var(--radius); padding: 3rem; text-align: center;
+            color: white; margin: 2rem 0;
+        }
+        .cta-section .btn-primary { background: white; color: var(--primary); }
+
+        /* Auth */
+        .auth-container { max-width: 500px; margin: 0 auto; }
+        .auth-card { background: var(--bg); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+        .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .auth-tab {
+            flex: 1; padding: 0.75rem; border: 1px solid var(--border);
+            background: var(--bg-light); cursor: pointer; border-radius: var(--radius-full);
+            font-weight: 500; text-align: center; transition: all 0.2s;
+        }
+        .auth-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; margin-bottom: 0.35rem; font-weight: 500; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 0.75rem; border: 1px solid var(--border);
+            border-radius: var(--radius-sm); font-size: 1rem; background: var(--bg); color: var(--text);
+        }
+
+        /* Dashboard */
+        .dashboard { background: var(--bg-light); border-radius: var(--radius); padding: 2rem; margin-top: 2rem; }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+
+        .fleet-health {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white; border-radius: var(--radius); padding: 1.5rem;
+            margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1rem;
+        }
+        .fleet-health .health-score { font-size: 3rem; font-weight: 800; }
+        .fleet-health.warning { background: linear-gradient(135deg, #d97706, #f59e0b); }
+        .fleet-health.danger { background: linear-gradient(135deg, #dc2626, #ef4444); }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem; margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg); border-radius: var(--radius); padding: 1.25rem;
+            text-align: center; box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+        }
+        .stat-value { font-size: 1.75rem; font-weight: 700; color: var(--primary); }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+        .stat-value.danger { color: var(--danger); }
+
+        .alerts-section { margin-bottom: 2rem; }
+        .alert-card {
+            display: flex; align-items: center; gap: 1rem; padding: 1rem;
+            border-radius: var(--radius-sm); margin-bottom: 0.75rem; flex-wrap: wrap;
+        }
+        .alert-urgent { background: #fee2e2; border-left: 4px solid var(--danger); }
+        .alert-warning { background: #fef3c7; border-left: 4px solid #d97706; }
+        .alert-info { background: #dbeafe; border-left: 4px solid var(--primary); }
+
+        .upload-area {
+            border: 2px dashed var(--border); border-radius: var(--radius);
+            padding: 2rem; text-align: center; cursor: pointer;
+            background: var(--bg); transition: all 0.2s; margin-bottom: 1rem;
+        }
+        .upload-area:hover { border-color: var(--primary); background: #eff6ff; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+        th { background: var(--bg-light); font-weight: 600; position: sticky; top: 0; }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem; border-radius: var(--radius-full);
+            font-size: 0.75rem; font-weight: 600;
+        }
+        .status-compliant { background: #d1fae5; color: #065f46; }
+        .status-expiring { background: #fef3c7; color: #92400e; }
+        .status-expired { background: #fee2e2; color: #991b1b; }
+
+        /* Toast */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 0.5rem; }
+        .toast {
+            padding: 1rem 1.5rem; border-radius: var(--radius-sm); color: white;
+            font-weight: 500; animation: slideIn 0.3s ease-out; max-width: 400px;
+            box-shadow: var(--shadow-lg); cursor: pointer;
+        }
+        .toast-success { background: var(--success); }
+        .toast-error { background: var(--danger); }
+        .toast-warning { background: #d97706; }
+        .toast-info { background: var(--primary); }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .fleet-table-container { background: var(--bg); border-radius: var(--radius); overflow-x: auto; padding: 1rem; border: 1px solid var(--border); }
+        .hidden { display: none !important; }
+        .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary); color: #94a3b8;
+            padding: 3rem 2rem 1.5rem; margin-top: 4rem;
+        }
+        .footer-content {
+            max-width: 1280px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem; margin-bottom: 2rem;
+        }
+        .footer h4 { color: white; margin-bottom: 1rem; }
+        .footer a { color: #94a3b8; text-decoration: none; display: block; margin-bottom: 0.5rem; }
+        .footer a:hover { color: var(--primary-light); }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid #1e293b; font-size: 0.8rem; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; flex-direction: column; width: 100%; }
+            .nav-links.show-mobile { display: flex; }
+            .mobile-menu-toggle { display: block; }
+            .container { padding: 2rem 1rem; }
+            .pricing-card.popular { transform: scale(1); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo" onclick="showPage('home')">🚛 FleetVault AI</a>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+        <div class="nav-links" id="navLinks">
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('pricing')">Pricing</a>
+            <a href="#" onclick="showPage('features')">Features</a>
+            <a href="#" onclick="showPage('faq')">FAQ</a>
+            <a href="#" onclick="showPage('dashboard')" id="dashboardLink" style="display:none;">Dashboard</a>
+            <a href="#" onclick="showPage('auth')" id="authLink">Sign In</a>
+            <a href="#" onclick="logout()" id="logoutLink" style="display:none;">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<main id="main-content">
+
+<!-- Home Page -->
+<div id="homePage">
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Never Miss a Licence Disc,<br>COF, or Fine Again</h1>
+            <p>AI-powered fleet compliance management for South African businesses. Track licences, COFs, PDPs, fines, insurance, and fuel — all in one dashboard.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="showPage('pricing')">Start Free Trial →</button>
+                <button class="btn-outline" onclick="document.getElementById('demoSection').scrollIntoView({behavior:'smooth'})">See How It Works ↓</button>
+            </div>
+            <div class="trust-badge">
+                <span>✓ 14-day free trial</span>
+                <span>✓ From R55/vehicle/month</span>
+                <span>✓ AARTO-ready</span>
+                <span>✓ All SA banks supported</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <div class="container" id="featuresSection">
+        <h2 class="section-title">Everything Your Fleet Needs In One Place</h2>
+        <p class="section-subtitle">Stop juggling spreadsheets, calendars, and paper files. FleetVault AI automates compliance tracking across your entire fleet.</p>
+        <div class="features-grid">
+            <div class="feature-card card">
+                <div class="feature-icon">📋</div>
+                <h3>Licence & Permit Tracking</h3>
+                <p>Automatic reminders for licence disc renewals, COF dates, operator cards, and overload permits. Never let a document expire again.</p>
+            </div>
+            <div class="feature-card card">
+                <div class="feature-icon">🚔</div>
+                <h3>AARTO Fine Management</h3>
+                <p>Upload infringement notices. We track deadlines, alert you to 50% discount windows, and manage driver nominations.</p>
+            </div>
+            <div class="feature-card card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Insurance & Claims</h3>
+                <p>Track policy expiry dates, upload claims documents. Our AI flags coverage gaps before they become problems.</p>
+            </div>
+            <div class="feature-card card">
+                <div class="feature-icon">⛽</div>
+                <h3>Fuel & Expense Management</h3>
+                <p>Upload fuel receipts via WhatsApp or web. AI extracts amount, litres, and location. Auto-reconcile with fuel cards.</p>
+            </div>
+            <div class="feature-card card">
+                <div class="feature-icon">👨‍✈️</div>
+                <h3>Driver Compliance</h3>
+                <p>Track driver licence validity, PDP expiry, and medical certificates. Get alerts before a driver becomes non-compliant.</p>
+            </div>
+            <div class="feature-card card">
+                <div class="feature-icon">📊</div>
+                <h3>Fleet Analytics Dashboard</h3>
+                <p>Real-time fleet health score, cost-per-kilometre analysis, fine trends, and compliance reports for management.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Section -->
+    <div class="container" id="demoSection">
+        <h2 class="section-title">How FleetVault AI Works</h2>
+        <div class="steps-grid">
+            <div class="step-card card" style="text-align:center;">
+                <div style="font-size:3rem;">1️⃣</div>
+                <h3>Add Your Fleet</h3>
+                <p>Enter vehicle registration numbers, licence disc dates, COF dates, and driver details. Or upload your existing spreadsheet.</p>
+            </div>
+            <div class="step-card card" style="text-align:center;">
+                <div style="font-size:3rem;">2️⃣</div>
+                <h3>Upload Documents</h3>
+                <p>Send licence discs, COFs, fines, and fuel receipts via WhatsApp, email, or web upload. Our AI extracts the data instantly.</p>
+            </div>
+            <div class="step-card card" style="text-align:center;">
+                <div style="font-size:3rem;">3️⃣</div>
+                <h3>Get Smart Alerts</h3>
+                <p>Receive WhatsApp and email reminders before anything expires. 60 days, 30 days, 14 days, 7 days — we've got you covered.</p>
+            </div>
+            <div class="step-card card" style="text-align:center;">
+                <div style="font-size:3rem;">4️⃣</div>
+                <h3>Stay Compliant</h3>
+                <p>Your fleet health dashboard shows real-time compliance status. Green means go. Red means action needed now.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="container" id="pricingSection" style="display:none;">
+        <h2 class="section-title">Simple, Per-Vehicle Pricing</h2>
+        <p class="section-subtitle">Only pay for vehicles you manage. Scale up or down anytime.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card card">
+                <div class="plan-name">Starter</div>
+                <div class="price">R55<span>/vehicle/month</span></div>
+                <p class="per-vehicle">Min 5 vehicles</p>
+                <ul class="features-list">
+                    <li>Licence disc tracking</li>
+                    <li>COF expiry alerts</li>
+                    <li>Basic fine tracking</li>
+                    <li>Email reminders</li>
+                    <li>Monthly compliance report</li>
+                    <li>Web upload</li>
+                </ul>
+                <button class="btn-primary" onclick="initiateSignup('starter')">Start Free Trial →</button>
+            </div>
+            <div class="pricing-card card popular">
+                <div class="popular-badge">Most Popular</div>
+                <div class="plan-name">Professional</div>
+                <div class="price">R95<span>/vehicle/month</span></div>
+                <p class="per-vehicle">Min 10 vehicles</p>
+                <ul class="features-list">
+                    <li>Everything in Starter, plus:</li>
+                    <li>PDP & driver compliance</li>
+                    <li>AARTO fine management</li>
+                    <li>Insurance tracking</li>
+                    <li>Fuel receipt processing</li>
+                    <li>WhatsApp upload & alerts</li>
+                    <li>Human review on fines</li>
+                    <li>Weekly compliance reports</li>
+                </ul>
+                <button class="btn-primary" onclick="initiateSignup('professional')">Start Free Trial →</button>
+            </div>
+            <div class="pricing-card card">
+                <div class="plan-name">Enterprise</div>
+                <div class="price">R150<span>/vehicle/month</span></div>
+                <p class="per-vehicle">Min 25 vehicles</p>
+                <ul class="features-list">
+                    <li>Everything in Professional, plus:</li>
+                    <li>Dedicated fleet compliance manager</li>
+                    <li>Fuel card reconciliation</li>
+                    <li>Cost-per-km analysis</li>
+                    <li>Insurance claims assistance</li>
+                    <li>SARS-ready fuel reports</li>
+                    <li>API access</li>
+                    <li>Priority 24/7 support</li>
+                </ul>
+                <button class="btn-primary" onclick="initiateSignup('enterprise')">Start Free Trial →</button>
+            </div>
+        </div>
+        <p style="text-align:center; color:var(--text-muted); font-size:0.85rem;">
+            ℹ️ All plans include 14-day free trial. No long-term contract. Cancel anytime. Enterprise custom pricing available for 100+ vehicles.
+        </p>
+    </div>
+
+    <!-- FAQ -->
+    <div class="container" id="faqSection" style="display:none;">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-grid" style="max-width:800px; margin:0 auto;">
+            <div class="faq-item" style="border-bottom:1px solid var(--border); padding:1rem 0;">
+                <button class="faq-question" onclick="toggleFaq(this)" style="background:none; border:none; width:100%; text-align:left; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; font-size:1rem; color:var(--text);">
+                    What documents does FleetVault AI track?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer" style="display:none; margin-top:0.5rem; color:var(--text-muted);">
+                    We track: vehicle licence discs (annual renewal), Certificates of Fitness/COF (6-monthly for heavy vehicles), Professional Driving Permits/PDP, operator cards, overload permits, traffic fines (AARTO), insurance policies, fuel receipts, and driver licences.
+                </div>
+            </div>
+            <div class="faq-item" style="border-bottom:1px solid var(--border); padding:1rem 0;">
+                <button class="faq-question" onclick="toggleFaq(this)" style="background:none; border:none; width:100%; text-align:left; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; font-size:1rem; color:var(--text);">
+                    How does AARTO fine management work?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer" style="display:none; margin-top:0.5rem; color:var(--text-muted);">
+                    Upload or forward your infringement notice. Our AI extracts the fine amount, due date, discount deadline (50% within 32 days), and demerit points. We alert you before the discount expires and manage the driver nomination process if the driver wasn't you.
+                </div>
+            </div>
+            <div class="faq-item" style="border-bottom:1px solid var(--border); padding:1rem 0;">
+                <button class="faq-question" onclick="toggleFaq(this)" style="background:none; border:none; width:100%; text-align:left; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; font-size:1rem; color:var(--text);">
+                    Can I upload via WhatsApp?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer" style="display:none; margin-top:0.5rem; color:var(--text-muted);">
+                    Yes! Professional and Enterprise plans include WhatsApp integration. Simply take a photo of a licence disc, COF certificate, fine notice, or fuel receipt and send it to your dedicated FleetVault WhatsApp number. Our AI processes it within minutes.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="container">
+        <div class="cta-section">
+            <h2>What's a Missed Licence Disc Costing You?</h2>
+            <p>R2,500 per fine. R15,000 per day if impounded. Avoid it all with FleetVault AI.</p>
+            <button class="btn-primary" onclick="showPage('pricing')">Start Your 14-Day Free Trial →</button>
+        </div>
+    </div>
+</div>
+
+<!-- Auth Page -->
+<div id="authPage" style="display:none;">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+                    <button class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+                </div>
+                <div id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="fleet@yourcompany.co.za">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••">
+                    </div>
+                    <button class="btn-primary" style="width:100%;" onclick="login()">Sign In</button>
+                </div>
+                <div id="signupForm" style="display:none;">
+                    <div class="form-group">
+                        <label for="signupCompany">Company Name *</label>
+                        <input type="text" id="signupCompany" placeholder="ABC Logistics (Pty) Ltd">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupName">Your Name *</label>
+                        <input type="text" id="signupName" placeholder="John Dlamini">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email *</label>
+                        <input type="email" id="signupEmail" placeholder="you@company.co.za">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPhone">WhatsApp Number</label>
+                        <input type="tel" id="signupPhone" placeholder="082 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupFleetSize">Number of Vehicles *</label>
+                        <select id="signupFleetSize">
+                            <option value="">Select...</option>
+                            <option value="5-10">5-10 vehicles</option>
+                            <option value="11-25">11-25 vehicles</option>
+                            <option value="26-50">26-50 vehicles</option>
+                            <option value="51-100">51-100 vehicles</option>
+                            <option value="100+">100+ vehicles</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password * (min 8 chars)</label>
+                        <input type="password" id="signupPassword" placeholder="••••••••" minlength="8">
+                    </div>
+                    <button class="btn-primary" style="width:100%;" onclick="signup()">Start 14-Day Free Trial →</button>
+                    <p style="text-align:center; margin-top:1rem; font-size:0.8rem; color:var(--text-muted);">No credit card required. Cancel anytime.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboardPage" style="display:none;">
+    <div class="container">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <div>
+                    <h2>🚛 <span id="fleetCompanyName">Your Fleet</span></h2>
+                    <p style="color:var(--text-muted);">Fleet Compliance Dashboard</p>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-outline btn-sm" onclick="addVehicle()">+ Add Vehicle</button>
+                    <button class="btn-outline btn-sm" onclick="exportReport()">📥 Export Report</button>
+                    <button class="btn-outline btn-sm" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Fleet Health Score -->
+            <div class="fleet-health" id="fleetHealth">
+                <div>
+                    <div style="font-size:0.85rem; opacity:0.9;">FLEET HEALTH SCORE</div>
+                    <div class="health-score" id="healthScore">94%</div>
+                    <div id="healthLabel">Excellent — 47 of 50 vehicles fully compliant</div>
+                </div>
+                <div>🏆</div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalVehicles">50</div>
+                    <div class="stat-label">Total Vehicles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="compliantVehicles">47</div>
+                    <div class="stat-label">Fully Compliant</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value danger" id="expiringCount">3</div>
+                    <div class="stat-label">Expiring Within 30 Days</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value danger" id="expiredCount">0</div>
+                    <div class="stat-label">Currently Expired</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="activeFines">7</div>
+                    <div class="stat-label">Active Traffic Fines</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="fineTotal">R8,250</div>
+                    <div class="stat-label">Total Fine Amount</div>
+                </div>
+            </div>
+
+            <!-- Urgent Alerts -->
+            <div class="alerts-section" id="alertsSection">
+                <h3 style="margin-bottom:1rem;">⚠️ Attention Required</h3>
+                <div id="alertsList"></div>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="upload-area" id="uploadArea"
+                 onclick="document.getElementById('docUpload').click()"
+                 onkeydown="if(event.key==='Enter')document.getElementById('docUpload').click()"
+                 tabindex="0" role="button"
+                 aria-label="Upload fleet documents">
+                <div style="font-size:3rem;">📤</div>
+                <strong>Upload Fleet Documents</strong><br>
+                <small>Licence discs • COF certificates • Traffic fines • Fuel receipts • Insurance docs</small><br>
+                <small style="color:var(--text-muted);">Drag & drop or click • PDF, JPG, PNG • WhatsApp upload available on Professional plan</small>
+            </div>
+            <input type="file" id="docUpload" multiple accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="uploadDocuments(this.files)">
+
+            <!-- Fleet Table -->
+            <div class="fleet-table-container" style="margin-top:1.5rem;">
+                <h3 style="margin-bottom:1rem;">🚛 Vehicle Compliance Status</h3>
+                <input type="text" id="searchVehicles" placeholder="🔍 Search by reg number..." 
+                       style="width:100%; padding:0.75rem; border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:1rem;"
+                       onkeyup="filterVehicles()">
+                <div id="vehiclesTableContainer">
+                    <table id="vehiclesTable">
+                        <thead>
+                            <tr>
+                                <th>Registration</th>
+                                <th>Type</th>
+                                <th>Licence Disc</th>
+                                <th>COF</th>
+                                <th>Insurance</th>
+                                <th>Fines</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehiclesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div>
+            <h4>FleetVault AI</h4>
+            <p>Never miss a deadline again.<br>Built for South African fleets 🇿🇦</p>
+        </div>
+        <div>
+            <h4>Product</h4>
+            <a href="#" onclick="showPage('pricing')">Pricing</a>
+            <a href="#" onclick="showPage('features')">Features</a>
+            <a href="#">API (Coming Soon)</a>
+        </div>
+        <div>
+            <h4>Contact</h4>
+            <a href="#">hello@fleetvault.co.za</a>
+            <a href="#">WhatsApp: 081 234 5678</a>
+        </div>
+        <div>
+            <h4>Legal</h4>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 FleetVault AI (Pty) Ltd. All rights reserved. | Fleet compliance platform, not a legal advisor.</p>
+    </div>
+</footer>
+
+<script>
+// ============================================================
+// FLEETVAULT AI - COMPLETE FLEET COMPLIANCE PLATFORM
+// ============================================================
+
+let currentUser = null;
+let fleet = [];
+let selectedPlan = null;
+
+// --- Toast System ---
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.setAttribute('role', 'alert');
+    const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+    toast.innerHTML = `${icons[type]} ${message}`;
+    container.appendChild(toast);
+    toast.addEventListener('click', () => { toast.style.animation = 'slideOut 0.3s forwards'; setTimeout(() => toast.remove(), 300); });
+    setTimeout(() => { if(toast.parentNode) { toast.style.animation = 'slideOut 0.3s forwards'; setTimeout(() => toast.remove(), 300); } }, 4000);
+}
+
+// --- Page Navigation ---
+function showPage(page) {
+    document.getElementById('homePage').style.display = (page === 'home' || page === 'features') ? 'block' : 'none';
+    document.getElementById('pricingSection').style.display = page === 'pricing' ? 'block' : 'none';
+    document.getElementById('featuresSection').style.display = (page === 'home' || page === 'features') ? 'block' : 'none';
+    document.getElementById('faqSection').style.display = page === 'faq' ? 'block' : 'none';
+    document.getElementById('authPage').style.display = page === 'auth' ? 'block' : 'none';
+    document.getElementById('dashboardPage').style.display = page === 'dashboard' ? 'block' : 'none';
+    if (page === 'dashboard' && currentUser) refreshDashboard();
+    updateNav();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateNav() {
+    const loggedIn = currentUser !== null;
+    document.getElementById('dashboardLink').style.display = loggedIn ? 'inline' : 'none';
+    document.getElementById('logoutLink').style.display = loggedIn ? 'inline' : 'none';
+    document.getElementById('authLink').style.display = loggedIn ? 'none' : 'inline';
+}
+
+function toggleMobileMenu() {
+    document.getElementById('navLinks').classList.toggle('show-mobile');
+}
+
+function switchAuthTab(tab) {
+    document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+    document.querySelectorAll('.auth-tab')[0].classList.toggle('active', tab === 'login');
+    document.querySelectorAll('.auth-tab')[1].classList.toggle('active', tab === 'signup');
+}
+
+function initiateSignup(plan) {
+    selectedPlan = plan;
+    showPage('auth');
+    switchAuthTab('signup');
+    showToast(`You selected the ${plan.toUpperCase()} plan. Create your account to start!`, 'info');
+}
+
+// --- Signup ---
+function signup() {
+    const company = document.getElementById('signupCompany').value.trim();
+    const name = document.getElementById('signupName').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const phone = document.getElementById('signupPhone').value.trim();
+    const fleetSize = document.getElementById('signupFleetSize').value;
+    const password = document.getElementById('signupPassword').value;
+
+    if (!company || !name || !email || !fleetSize || !password) {
+        showToast('Please fill in all required fields.', 'error'); return;
+    }
+    if (password.length < 8) {
+        showToast('Password must be at least 8 characters.', 'error'); return;
+    }
+    if (localStorage.getItem('fleetvault_user_' + email)) {
+        showToast('Email already registered. Please sign in.', 'error');
+        switchAuthTab('login'); return;
+    }
+
+    const numVehicles = fleetSize === '100+' ? 100 : parseInt(fleetSize.split('-')[1] || fleetSize.split('-')[0]);
+
+    currentUser = {
+        company, name, email, phone, fleetSize,
+        plan: selectedPlan || 'professional',
+        trialStart: new Date().toISOString(),
+        subscriptionActive: true
+    };
+
+    localStorage.setItem('fleetvault_user_' + email, JSON.stringify(currentUser));
+    localStorage.setItem('fleetvault_current_user', email);
+
+    // Generate demo fleet based on fleet size
+    fleet = generateDemoFleet(Math.min(numVehicles, 50));
+    localStorage.setItem('fleetvault_fleet_' + email, JSON.stringify(fleet));
+
+    showToast(`Welcome, ${name}! Your fleet of ${numVehicles} vehicles has been set up. 🚛`, 'success');
+    setTimeout(() => showPage('dashboard'), 1000);
+}
+
+// --- Login ---
+function login() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    if (!email || !password) { showToast('Please enter email and password.', 'error'); return; }
+    const userData = localStorage.getItem('fleetvault_user_' + email);
+    if (!userData) { showToast('Account not found. Please sign up.', 'error'); switchAuthTab('signup'); return; }
+    const user = JSON.parse(userData);
+    if (user.password !== password) { showToast('Incorrect password.', 'error'); return; }
+    currentUser = user;
+    localStorage.setItem('fleetvault_current_user', email);
+    fleet = JSON.parse(localStorage.getItem('fleetvault_fleet_' + email) || '[]');
+    if (fleet.length === 0) { fleet = generateDemoFleet(10); }
+    showToast(`Welcome back, ${user.name}!`, 'success');
+    showPage('dashboard');
+}
+
+function logout() {
+    currentUser = null; fleet = [];
+    localStorage.removeItem('fleetvault_current_user');
+    showPage('home');
+}
+
+// --- Demo Fleet Generator ---
+function generateDemoFleet(count) {
+    const vehicleTypes = ['LDV/Bakkie', 'LDV/Bakkie', 'Truck (4-8 ton)', 'Truck (8-16 ton)', 'Truck (+16 ton)', 'Minibus Taxi', 'SUV', 'Sedan', 'Panel Van', 'Trailer'];
+    const makes = ['Toyota Hilux', 'Isuzu D-Max', 'Ford Ranger', 'Nissan NP300', 'Hino 300', 'Hino 500', 'MAN TGS', 'Scania', 'Mercedes Actros', 'Toyota Quantum', 'VW Polo', 'Nissan NV350', 'Toyota Dyna'];
+    const provinces = ['GP', 'GP', 'GP', 'KZN', 'WC', 'EC', 'FS', 'NW', 'MP', 'LP', 'NC'];
+    
+    const demoFleet = [];
+    for (let i = 0; i < count; i++) {
+        const province = provinces[Math.floor(Math.random() * provinces.length)];
+        const letters = String.fromCharCode(65 + Math.floor(Math.random() * 26)) + String.fromCharCode(65 + Math.floor(Math.random() * 26));
+        const numbers = Math.floor(Math.random() * 900) + 100;
+        const reg = `${letters} ${numbers} ${province}`;
+        
+        const vehicleType = vehicleTypes[Math.floor(Math.random() * vehicleTypes.length)];
+        const make = makes[Math.floor(Math.random() * makes.length)];
+        const isHeavy = vehicleType.includes('Truck') || vehicleType.includes('Trailer');
+        
+        const today = new Date();
+        const discExpiry = new Date(today);
+        discExpiry.setMonth(discExpiry.getMonth() + Math.floor(Math.random() * 18) - 3);
+        
+        const cofExpiry = isHeavy ? new Date(today) : null;
+        if (cofExpiry) cofExpiry.setMonth(cofExpiry.getMonth() + Math.floor(Math.random() * 8) - 2);
+        
+        const insuranceExpiry = new Date(today);
+        insuranceExpiry.setMonth(insuranceExpiry.getMonth() + Math.floor(Math.random() * 12) - 1);
+        
+        const fineCount = Math.random() > 0.7 ? Math.floor(Math.random() * 5) + 1 : 0;
+        
+        let status = 'compliant';
+        const days30 = new Date(); days30.setDate(days30.getDate() + 30);
+        if (discExpiry < new Date() || (cofExpiry && cofExpiry < new Date()) || insuranceExpiry < new Date()) {
+            status = 'expired';
+        } else if (discExpiry < days30 || (cofExpiry && cofExpiry < days30) || insuranceExpiry < days30) {
+            status = 'expiring';
+        }
+        
+        demoFleet.push({
+            id: `veh-${i+1}`,
+            registration: reg,
+            type: vehicleType,
+            make: make,
+            licenceDiscExpiry: discExpiry.toISOString().split('T')[0],
+            cofExpiry: cofExpiry ? cofExpiry.toISOString().split('T')[0] : null,
+            insuranceExpiry: insuranceExpiry.toISOString().split('T')[0],
+            insuranceProvider: ['Santam', 'OUTsurance', 'MiWay', 'Old Mutual', 'King Price'][Math.floor(Math.random()*5)],
+            activeFines: fineCount,
+            fineTotal: fineCount * Math.floor(Math.random() * 2500 + 500),
+            status: status,
+            driverName: ['Sipho Dlamini', 'Johan Botha', 'Thabo Molefe', 'Pieter van Zyl', 'Musa Nkosi', 'Rajesh Naidoo'][Math.floor(Math.random()*6)],
+            driverPDPExpiry: new Date(today.getFullYear() + Math.floor(Math.random()*3), Math.floor(Math.random()*12), 1).toISOString().split('T')[0]
+        });
+    }
+    return demoFleet;
+}
+
+// --- Dashboard Refresh ---
+function refreshDashboard() {
+    if (!currentUser) return;
+    
+    document.getElementById('fleetCompanyName').textContent = currentUser.company;
+    
+    const total = fleet.length;
+    const compliant = fleet.filter(v => v.status === 'compliant').length;
+    const expiring = fleet.filter(v => v.status === 'expiring').length;
+    const expired = fleet.filter(v => v.status === 'expired').length;
+    const healthScore = total > 0 ? Math.round((compliant / total) * 100) : 100;
+    const totalFines = fleet.reduce((sum, v) => sum + (v.activeFines || 0), 0);
+    const totalFineAmount = fleet.reduce((sum, v) => sum + (v.fineTotal || 0), 0);
+    
+    document.getElementById('totalVehicles').textContent = total;
+    document.getElementById('compliantVehicles').textContent = compliant;
+    document.getElementById('expiringCount').textContent = expiring;
+    document.getElementById('expiredCount').textContent = expired;
+    document.getElementById('activeFines').textContent = totalFines;
+    document.getElementById('fineTotal').textContent = 'R' + totalFineAmount.toLocaleString();
+    document.getElementById('healthScore').textContent = healthScore + '%';
+    
+    // Health score color
+    const healthDiv = document.getElementById('fleetHealth');
+    const healthLabel = document.getElementById('healthLabel');
+    healthDiv.className = 'fleet-health';
+    if (healthScore >= 90) {
+        healthLabel.textContent = `Excellent — ${compliant} of ${total} vehicles fully compliant`;
+    } else if (healthScore >= 70) {
+        healthDiv.classList.add('warning');
+        healthLabel.textContent = `Needs Attention — ${expired + expiring} vehicles need action`;
+    } else {
+        healthDiv.classList.add('danger');
+        healthLabel.textContent = `Critical — ${expired} vehicles currently non-compliant`;
+    }
+    
+    // Alerts
+    const alertsList = document.getElementById('alertsList');
+    let alertsHtml = '';
+    const urgentVehicles = fleet.filter(v => v.status === 'expired');
+    const expiringVehicles = fleet.filter(v => v.status === 'expiring');
+    
+    urgentVehicles.forEach(v => {
+        const issues = [];
+        if (new Date(v.licenceDiscExpiry) < new Date()) issues.push('Licence disc expired');
+        if (v.cofExpiry && new Date(v.cofExpiry) < new Date()) issues.push('COF expired');
+        if (new Date(v.insuranceExpiry) < new Date()) issues.push('Insurance expired');
+        alertsHtml += `<div class="alert-card alert-urgent">
+            <span style="font-size:1.5rem;">🔴</span>
+            <div style="flex:1;"><strong>${v.registration} — ${v.make}</strong><br>${issues.join(', ')}. <em>R2,500+ fine risk</em></div>
+            <button class="btn-danger btn-sm" onclick="showToast('Renewal workflow started for ${v.registration}','info')">Resolve Now →</button>
+        </div>`;
+    });
+    
+    expiringVehicles.slice(0, 3).forEach(v => {
+        const expiries = [];
+        const d30 = new Date(); d30.setDate(d30.getDate() + 30);
+        if (new Date(v.licenceDiscExpiry) < d30) {
+            const days = Math.ceil((new Date(v.licenceDiscExpiry) - new Date()) / (1000*60*60*24));
+            expiries.push(`Licence disc in ${days} days`);
+        }
+        if (v.cofExpiry && new Date(v.cofExpiry) < d30) {
+            const days = Math.ceil((new Date(v.cofExpiry) - new Date()) / (1000*60*60*24));
+            expiries.push(`COF in ${days} days`);
+        }
+        alertsHtml += `<div class="alert-card alert-warning">
+            <span style="font-size:1.5rem;">🟡</span>
+            <div style="flex:1;"><strong>${v.registration} — ${v.make}</strong><br>${expiries.join(', ')}</div>
+            <button class="btn-outline btn-sm" onclick="showToast('Reminder set for ${v.registration}','info')">Set Reminder →</button>
+        </div>`;
+    });
+    
+    if (!alertsHtml) {
+        alertsHtml = '<div class="alert-card alert-info"><span>✅</span><div>All vehicles are compliant. Great job!</div></div>';
+    }
+    
+    alertsList.innerHTML = alertsHtml;
+    
+    // Vehicle table
+    renderVehicleTable(fleet);
+}
+
+function renderVehicleTable(vehicles) {
+    const tbody = document.getElementById('vehiclesTableBody');
+    if (!vehicles || vehicles.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:2rem;">No vehicles added yet. Click "+ Add Vehicle" to get started.</td></tr>';
+        return;
+    }
+    
+    tbody.innerHTML = vehicles.map(v => {
+        const statusClass = v.status === 'compliant' ? 'status-compliant' : 
+                           v.status === 'expiring' ? 'status-expiring' : 'status-expired';
+        const statusLabel = v.status === 'compliant' ? '✓ Compliant' : 
+                           v.status === 'expiring' ? '⚠ Expiring' : '✗ Expired';
+        
+        return `<tr>
+            <td><strong>${v.registration}</strong><br><small>${v.make}</small></td>
+            <td>${v.type}</td>
+            <td>${formatDate(v.licenceDiscExpiry)}</td>
+            <td>${v.cofExpiry ? formatDate(v.cofExpiry) : 'N/A'}</td>
+            <td>${formatDate(v.insuranceExpiry)}<br><small>${v.insuranceProvider}</small></td>
+            <td>${v.activeFines > 0 ? `<span style="color:var(--danger);">⚠ ${v.activeFines} (R${v.fineTotal})</span>` : '✓ None'}</td>
+            <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
+        </tr>`;
+    }).join('');
+}
+
+function formatDate(dateStr) {
+    if (!dateStr) return 'N/A';
+    const d = new Date(dateStr);
+    const now = new Date();
+    const diffDays = Math.ceil((d - now) / (1000*60*60*24));
+    const formatted = d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' });
+    if (diffDays < 0) return `<span style="color:var(--danger);">${formatted} (EXPIRED)</span>`;
+    if (diffDays <= 30) return `<span style="color:#d97706;">${formatted} (${diffDays}d left)</span>`;
+    return formatted;
+}
+
+function filterVehicles() {
+    const query = document.getElementById('searchVehicles').value.toLowerCase().trim();
+    if (!query) { renderVehicleTable(fleet); return; }
+    const filtered = fleet.filter(v => v.registration.toLowerCase().includes(query) || v.make.toLowerCase().includes(query) || v.driverName.toLowerCase().includes(query));
+    renderVehicleTable(filtered);
+}
+
+// --- Document Upload ---
+function uploadDocuments(files) {
+    if (!currentUser) { showToast('Please sign in first.', 'error'); return; }
+    if (!files || files.length === 0) return;
+    
+    showToast(`🤖 AI processing ${files.length} document(s)...`, 'info');
+    
+    // Simulate processing
+    setTimeout(() => {
+        files.forEach(file => {
+            // Randomly "find" an expired vehicle and fix it
+            const expiredVehicles = fleet.filter(v => v.status === 'expired' || v.status === 'expiring');
+            if (expiredVehicles.length > 0) {
+                const vehicle = expiredVehicles[Math.floor(Math.random() * expiredVehicles.length)];
+                const today = new Date();
+                const newExpiry = new Date(today);
+                newExpiry.setFullYear(newExpiry.getFullYear() + 1);
+                
+                // Determine what was updated based on filename
+                const fname = file.name.toLowerCase();
+                if (fname.includes('licence') || fname.includes('disc')) {
+                    vehicle.licenceDiscExpiry = newExpiry.toISOString().split('T')[0];
+                } else if (fname.includes('cof')) {
+                    vehicle.cofExpiry = newExpiry.toISOString().split('T')[0];
+                } else if (fname.includes('insurance')) {
+                    vehicle.insuranceExpiry = newExpiry.toISOString().split('T')[0];
+                } else {
+                    // Random fix
+                    if (new Date(vehicle.licenceDiscExpiry) < today) vehicle.licenceDiscExpiry = newExpiry.toISOString().split('T')[0];
+                    if (vehicle.cofExpiry && new Date(vehicle.cofExpiry) < today) vehicle.cofExpiry = newExpiry.toISOString().split('T')[0];
+                }
+                
+                // Recalculate status
+                const days30 = new Date(); days30.setDate(days30.getDate() + 30);
+                const discOk = new Date(vehicle.licenceDiscExpiry) >= today;
+                const cofOk = !vehicle.cofExpiry || new Date(vehicle.cofExpiry) >= today;
+                const insOk = new Date(vehicle.insuranceExpiry) >= today;
+                const discSoon = new Date(vehicle.licenceDiscExpiry) < days30;
+                const cofSoon = vehicle.cofExpiry && new Date(vehicle.cofExpiry) < days30;
+                const insSoon = new Date(vehicle.insuranceExpiry) < days30;
+                
+                if (discOk && cofOk && insOk) {
+                    vehicle.status = (discSoon || cofSoon || insSoon) ? 'expiring' : 'compliant';
+                } else {
+                    vehicle.status = 'expired';
+                }
+            }
+        });
+        
+        localStorage.setItem('fleetvault_fleet_' + currentUser.email, JSON.stringify(fleet));
+        refreshDashboard();
+        showToast(`✅ ${files.length} document(s) processed! Fleet updated.`, 'success');
+    }, 1500);
+}
+
+// --- Add Vehicle ---
+function addVehicle() {
+    const reg = prompt('Enter vehicle registration number (e.g., ABC 123 GP):');
+    if (!reg) return;
+    const type = prompt('Vehicle type (e.g., Truck, LDV, Sedan):') || 'LDV';
+    const make = prompt('Make & model (e.g., Toyota Hilux):') || 'Unknown';
+    
+    const newVehicle = {
+        id: 'veh-' + Date.now(),
+        registration: reg.toUpperCase(),
+        type: type,
+        make: make,
+        licenceDiscExpiry: new Date(Date.now() + 365*24*60*60*1000).toISOString().split('T')[0],
+        cofExpiry: type.toLowerCase().includes('truck') ? new Date(Date.now() + 180*24*60*60*1000).toISOString().split('T')[0] : null,
+        insuranceExpiry: new Date(Date.now() + 365*24*60*60*1000).toISOString().split('T')[0],
+        insuranceProvider: 'Add Policy',
+        activeFines: 0,
+        fineTotal: 0,
+        status: 'compliant',
+        driverName: 'Assign Driver',
+        driverPDPExpiry: new Date(Date.now() + 365*24*60*60*1000).toISOString().split('T')[0]
+    };
+    
+    fleet.push(newVehicle);
+    localStorage.setItem('fleetvault_fleet_' + currentUser.email, JSON.stringify(fleet));
+    refreshDashboard();
+    showToast(`Vehicle ${reg.toUpperCase()} added! 🚛`, 'success');
+}
+
+// --- Export Report ---
+function exportReport() {
+    let csv = 'Registration,Type,Make,Licence Disc Expiry,COF Expiry,Insurance Expiry,Insurance Provider,Active Fines,Fine Total,Status,Driver,PDP Expiry\n';
+    fleet.forEach(v => {
+        csv += `${v.registration},${v.type},${v.make},${v.licenceDiscExpiry},${v.cofExpiry||'N/A'},${v.insuranceExpiry},${v.insuranceProvider},${v.activeFines},R${v.fineTotal},${v.status},${v.driverName},${v.driverPDPExpiry}\n`;
+    });
+    
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `fleetvault_report_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Fleet report exported! 📥', 'success');
+}
+
+function toggleFaq(element) {
+    const answer = element.nextElementSibling;
+    const span = element.querySelector('span');
+    const expanded = answer.style.display === 'block';
+    answer.style.display = expanded ? 'none' : 'block';
+    span.textContent = expanded ? '+' : '−';
+}
+
+// --- Drag & Drop ---
+document.addEventListener('DOMContentLoaded', () => {
+    const uploadArea = document.getElementById('uploadArea');
+    if (uploadArea) {
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.style.borderColor = 'var(--primary)'; });
+        uploadArea.addEventListener('dragleave', () => { uploadArea.style.borderColor = 'var(--border)'; });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'var(--border)';
+            if (e.dataTransfer.files.length > 0) uploadDocuments(e.dataTransfer.files);
+        });
+    }
+    
+    // Session restore
+    const savedEmail = localStorage.getItem('fleetvault_current_user');
+    if (savedEmail) {
+        const userData = localStorage.getItem('fleetvault_user_' + savedEmail);
+        if (userData) {
+            currentUser = JSON.parse(userData);
+            fleet = JSON.parse(localStorage.getItem('fleetvault_fleet_' + savedEmail) || '[]');
+            if (fleet.length === 0) fleet = generateDemoFleet(10);
+            showPage('dashboard');
+            return;
+        }
+    }
+    showPage('home');
+});
+
+// Global functions
+window.showPage = showPage;
+window.showToast = showToast;
+window.switchAuthTab = switchAuthTab;
+window.signup = signup;
+window.login = login;
+window.logout = logout;
+window.toggleFaq = toggleFaq;
+window.initiateSignup = initiateSignup;
+window.uploadDocuments = uploadDocuments;
+window.addVehicle = addVehicle;
+window.exportReport = exportReport;
+window.filterVehicles = filterVehicles;
+window.toggleMobileMenu = toggleMobileMenu;
+</script>
+</body>
+</html>
